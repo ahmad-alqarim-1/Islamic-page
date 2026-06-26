@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نور الإسلام - الموسوعة الإسلامية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dark: #8b6914;
+    --deep-green: #0a2818;
+    --green: #1a4d2e;
+    --green-mid: #2d6a4f;
+    --cream: #f5edd6;
+    --cream-dark: #e8d5b0;
+    --text-dark: #1a0f00;
+    --bg-dark: #060e08;
+    --shadow-gold: rgba(201,168,76,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Amiri', serif;
+    background: var(--bg-dark);
+    color: var(--cream);
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ===== PARTICLES BACKGROUND ===== */
+  #particles-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle linear infinite;
+  }
+
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== HERO HEADER ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at center top, #1a4d2e44 0%, transparent 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(26,77,46,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .dome-svg {
+    width: 200px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.5));
+    animation: floatUpDown 4s ease-in-out infinite;
+  }
+
+  @keyframes floatUpDown {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .hero h1 {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--gold-light);
+    text-shadow: 0 0 30px var(--shadow-gold), 0 0 60px rgba(201,168,76,0.2);
+    letter-spacing: 3px;
+    line-height: 1.3;
+    animation: fadeInDown 1.2s ease forwards;
+    margin-bottom: 10px;
+  }
+
+  .hero .subtitle {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--cream-dark);
+    opacity: 0.85;
+    animation: fadeInDown 1.5s ease forwards;
+    margin-bottom: 30px;
+  }
+
+  .basmala {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--gold);
+    text-shadow: 0 0 20px var(--shadow-gold);
+    animation: glowPulse 3s ease-in-out infinite;
+    margin-bottom: 40px;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 20px var(--shadow-gold); }
+    50% { text-shadow: 0 0 40px var(--gold), 0 0 80px rgba(201,168,76,0.4); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,14,8,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding: 0 20px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 10px 0;
+  }
+
+  nav a {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--cream-dark);
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    position: relative;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--gold-light);
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.08);
+    text-shadow: 0 0 10px var(--shadow-gold);
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-title {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px var(--shadow-gold);
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    max-width: 200px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .section-divider span {
+    color: var(--gold);
+    font-size: 1.5rem;
+  }
+
+  /* ===== HADITH CARDS ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 25px;
+  }
+
+  .hadith-card {
+    background: linear-gradient(135deg, rgba(26,77,46,0.3) 0%, rgba(10,40,24,0.5) 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 16px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: default;
+    transform-style: preserve-3d;
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+
+  .hadith-card:nth-child(2n) { animation-delay: 1s; }
+  .hadith-card:nth-child(3n) { animation-delay: 2s; }
+  .hadith-card:nth-child(4n) { animation-delay: 3s; }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0px) rotateX(0deg); }
+    50% { transform: translateY(-8px) rotateX(1deg); }
+  }
+
+  .hadith-card:hover {
+    box-shadow: 0 20px 60px rgba(201,168,76,0.2), 0 0 0 1px rgba(201,168,76,0.4);
+    animation-play-state: paused;
+    transform: translateY(-12px) scale(1.02);
+  }
+
+  .hadith-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hadith-card .ornament {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    opacity: 0.15;
+    color: var(--gold);
+  }
+
+  .hadith-number {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--text-dark);
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+  }
+
+  .hadith-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.25rem;
+    line-height: 2.2;
+    color: var(--cream);
+    margin-bottom: 15px;
+  }
+
+  .hadith-source {
+    font-size: 0.9rem;
+    color: var(--gold);
+    opacity: 0.8;
+    font-style: italic;
+  }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    padding: 8px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    width: fit-content;
+  }
+
+  .copy-btn:hover {
+    background: rgba(201,168,76,0.2);
+    box-shadow: 0 0 15px var(--shadow-gold);
+    transform: scale(1.05);
+  }
+
+  .copy-btn.copied {
+    background: rgba(45,106,79,0.4);
+    border-color: var(--green-mid);
+    color: #7fff9a;
+  }
+
+  /* ===== QURAN SECTION ===== */
+  #quran-section {
+    background: linear-gradient(180deg, transparent 0%, rgba(10,40,24,0.3) 50%, transparent 100%);
+  }
+
+  .quran-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quran-select {
+    background: rgba(10,40,24,0.8);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--cream);
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    min-width: 200px;
+    transition: border-color 0.3s;
+  }
+
+  .quran-select:hover, .quran-select:focus {
+    border-color: var(--gold);
+  }
+
+  .quran-container {
+    background: linear-gradient(135deg, rgba(26,77,46,0.2), rgba(10,40,24,0.6));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    min-height: 300px;
+  }
+
+  .quran-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .surah-name {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--gold-light);
+    text-align: center;
+    text-shadow: 0 0 20px var(--shadow-gold);
+    margin-bottom: 10px;
+  }
+
+  .surah-info {
+    text-align: center;
+    color: var(--cream-dark);
+    opacity: 0.7;
+    margin-bottom: 30px;
+    font-size: 1rem;
+  }
+
+  .ayat-container {
+    direction: rtl;
+    text-align: right;
+  }
+
+  .ayah {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 3;
+    color: var(--cream);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 10px 0;
+    transition: background 0.3s;
+    padding-right: 15px;
+    border-radius: 8px;
+    animation: fadeInAyah 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInAyah {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .ayah:hover {
+    background: rgba(201,168,76,0.05);
+  }
+
+  .ayah-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--text-dark);
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-family: 'Amiri', serif;
+    margin-right: 10px;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  .ayah-nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .btn-nav {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    padding: 10px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+  }
+
+  .btn-nav:hover {
+    background: rgba(201,168,76,0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow-gold);
+  }
+
+  /* ===== LOADING SPINNER ===== */
+  .loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    font-size: 1.5rem;
+    color: var(--gold);
+    gap: 10px;
+  }
+
+  .loading::after {
+    content: '...';
+    animation: dots 1.5s steps(3, end) infinite;
+  }
+
+  @keyframes dots {
+    0% { content: '.'; }
+    33% { content: '..'; }
+    66% { content: '...'; }
+  }
+
+  /* ===== ADHKAR / DUA CARDS ===== */
+  .adhkar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .adhkar-card {
+    background: linear-gradient(135deg, rgba(45,106,79,0.2), rgba(10,40,24,0.5));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 25px;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: cardFloat 7s ease-in-out infinite;
+  }
+
+  .adhkar-card:nth-child(odd) { animation-direction: reverse; }
+
+  .adhkar-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(201,168,76,0.15);
+    animation-play-state: paused;
+  }
+
+  .adhkar-category {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 0.85rem;
+    padding: 3px 12px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+  }
+
+  .adhkar-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.3rem;
+    line-height: 2.2;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .adhkar-info {
+    font-size: 0.9rem;
+    color: var(--cream-dark);
+    opacity: 0.6;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+
+  /* ===== COUNTER SECTION ===== */
+  .tasbih-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(26,77,46,0.2), rgba(10,40,24,0.4));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 24px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .tasbih-display {
+    font-family: 'Scheherazade New', serif;
+    font-size: 5rem;
+    color: var(--gold-light);
+    text-shadow: 0 0 30px var(--shadow-gold);
+    line-height: 1;
+  }
+
+  .tasbih-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.8rem;
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .tasbih-btn {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(201,168,76,0.3), rgba(201,168,76,0.1));
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 20px var(--shadow-gold), inset 0 0 20px rgba(201,168,76,0.1);
+  }
+
+  .tasbih-btn:hover {
+    box-shadow: 0 0 40px var(--gold), inset 0 0 30px rgba(201,168,76,0.2);
+    transform: scale(1.05);
+  }
+
+  .tasbih-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 15px var(--shadow-gold);
+  }
+
+  .tasbih-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tasbih-select-btn {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--cream-dark);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+
+  .tasbih-select-btn:hover, .tasbih-select-btn.active {
+    background: rgba(201,168,76,0.25);
+    color: var(--gold-light);
+    border-color: var(--gold);
+  }
+
+  .reset-btn {
+    background: rgba(200,50,50,0.1);
+    border: 1px solid rgba(200,50,50,0.3);
+    color: #ff9090;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+
+  .reset-btn:hover {
+    background: rgba(200,50,50,0.2);
+    box-shadow: 0 0 15px rgba(200,50,50,0.3);
+  }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    background: rgba(10,40,24,0.6);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--cream-dark);
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: rgba(201,168,76,0.6);
+    color: var(--gold-light);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(201,168,76,0.3), rgba(201,168,76,0.1));
+    border-color: var(--gold);
+    color: var(--gold-light);
+    box-shadow: 0 0 15px var(--shadow-gold);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ===== ORNAMENTAL BORDER ===== */
+  .ornamental-border {
+    border: 2px solid transparent;
+    border-image: linear-gradient(45deg, var(--gold-dark), var(--gold-light), var(--gold-dark)) 1;
+    border-radius: 0;
+    padding: 3px;
+    margin: 60px 0;
+    position: relative;
+  }
+
+  .ornamental-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: var(--gold);
+    font-size: 1.5rem;
+    padding: 10px;
+  }
+
+  .ornamental-line::before,
+  .ornamental-line::after {
+    content: '◆ ◇ ◆';
+    font-size: 0.8rem;
+    opacity: 0.5;
+    letter-spacing: 5px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream-dark);
+    opacity: 0.6;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(26,77,46,0.95);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    z-index: 1000;
+    transition: transform 0.4s ease;
+    box-shadow: 0 10px 30px rgba(201,168,76,0.2);
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .adhkar-grid { grid-template-columns: 1fr; }
+    .quran-container { padding: 20px; }
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold-light));
+    z-index: 200;
+    transition: width 0.1s;
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  /* ===== SEARCH ===== */
+  .search-input {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(10,40,24,0.8);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--cream);
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    padding: 12px 20px;
+    border-radius: 30px;
+    outline: none;
+    display: block;
+    margin: 0 auto 30px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    direction: rtl;
+  }
+
+  .search-input::placeholder { color: rgba(245,237,214,0.4); }
+
+  .search-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px var(--shadow-gold);
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Particles -->
+<div id="particles-bg"></div>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <svg class="dome-svg" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#f0d080"/>
+        <stop offset="100%" style="stop-color:#8b6914"/>
+      </linearGradient>
+    </defs>
+    <!-- Minaret left -->
+    <rect x="15" y="60" width="18" height="100" fill="url(#goldGrad)" rx="2"/>
+    <polygon points="15,60 24,30 33,60" fill="#f0d080"/>
+    <rect x="20" y="24" width="8" height="8" fill="#c9a84c" rx="1"/>
+    <circle cx="24" cy="20" r="4" fill="#f0d080"/>
+    <!-- Minaret right -->
+    <rect x="167" y="60" width="18" height="100" fill="url(#goldGrad)" rx="2"/>
+    <polygon points="167,60 176,30 185,60" fill="#f0d080"/>
+    <rect x="171" y="24" width="8" height="8" fill="#c9a84c" rx="1"/>
+    <circle cx="176" cy="20" r="4" fill="#f0d080"/>
+    <!-- Main dome -->
+    <path d="M50,160 L50,90 Q100,30 150,90 L150,160 Z" fill="url(#goldGrad)" opacity="0.9"/>
+    <ellipse cx="100" cy="90" rx="50" ry="15" fill="#c9a84c" opacity="0.4"/>
+    <!-- Door -->
+    <path d="M85,160 L85,120 Q100,105 115,120 L115,160 Z" fill="#0a2818"/>
+    <path d="M85,120 Q100,105 115,120" fill="none" stroke="#f0d080" stroke-width="2"/>
+    <!-- Star on top -->
+    <polygon points="100,38 103,47 112,47 105,53 108,62 100,56 92,62 95,53 88,47 97,47" fill="#f0d080"/>
+    <!-- Windows -->
+    <ellipse cx="74" cy="115" rx="9" ry="12" fill="#0a2818" stroke="#c9a84c" stroke-width="1.5"/>
+    <ellipse cx="126" cy="115" rx="9" ry="12" fill="#0a2818" stroke="#c9a84c" stroke-width="1.5"/>
+    <ellipse cx="100" cy="108" rx="9" ry="12" fill="#0a2818" stroke="#c9a84c" stroke-width="1.5"/>
+    <!-- Crescent -->
+    <path d="M96,15 A8,8 0 1,1 104,15 A6,6 0 1,0 96,15" fill="#f0d080"/>
+  </svg>
+
+  <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>نور الإسلام</h1>
+  <p class="subtitle">موسوعتك الإسلامية الشاملة — القرآن · الأحاديث · الأدعية · الأذكار</p>
+
+  <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
+    <a href="#hadiths" style="background:linear-gradient(135deg,rgba(201,168,76,0.25),rgba(201,168,76,0.1));border:1px solid rgba(201,168,76,0.5);color:var(--gold-light);padding:12px 30px;border-radius:30px;text-decoration:none;font-family:'Amiri',serif;font-size:1.1rem;transition:all 0.3s;display:block;" onmouseover="this.style.background='rgba(201,168,76,0.3)';this.style.boxShadow='0 0 20px rgba(201,168,76,0.3)'" onmouseout="this.style.background='linear-gradient(135deg,rgba(201,168,76,0.25),rgba(201,168,76,0.1))';this.style.boxShadow='none'">ابدأ الرحلة ✦</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home">الرئيسية</a>
+    <a href="#hadiths">الأحاديث</a>
+    <a href="#quran-section">القرآن الكريم</a>
+    <a href="#adhkar-section">الأذكار</a>
+    <a href="#duas-section">الأدعية</a>
+    <a href="#tasbih-section">السبحة</a>
+  </div>
+</nav>
+
+<!-- ===== HADITHS ===== -->
+<div class="section" id="hadiths">
+  <h2 class="section-title reveal">✦ الأحاديث النبوية الشريفة ✦</h2>
+  <div class="section-divider reveal"><span>❧</span></div>
+
+  <input class="search-input reveal" id="hadithSearch" placeholder="ابحث في الأحاديث..." oninput="filterHadiths()">
+
+  <div class="cards-grid" id="hadithsGrid"></div>
+</div>
+
+<div class="ornamental-border reveal">
+  <div class="ornamental-line">القرآن الكريم</div>
+</div>
+
+<!-- ===== QURAN ===== -->
+<div class="section" id="quran-section">
+  <h2 class="section-title reveal">✦ القرآن الكريم ✦</h2>
+  <div class="section-divider reveal"><span>❧</span></div>
+
+  <div class="quran-controls reveal">
+    <select class="quran-select" id="surahSelect" onchange="loadSurah(this.value)">
+      <option value="">— اختر السورة —</option>
+    </select>
+  </div>
+
+  <div class="quran-container reveal" id="quranContainer">
+    <div class="loading">جاري تحميل القرآن الكريم</div>
+  </div>
+
+  <div class="ayah-nav reveal" id="ayahNav" style="display:none">
+    <button class="btn-nav" onclick="prevSurah()">◄ السورة السابقة</button>
+    <button class="btn-nav" onclick="nextSurah()">السورة التالية ►</button>
+  </div>
+</div>
+
+<div class="ornamental-border reveal">
+  <div class="ornamental-line">الأذكار والأدعية</div>
+</div>
+
+<!-- ===== ADHKAR ===== -->
+<div class="section" id="adhkar-section">
+  <h2 class="section-title reveal">✦ الأذكار اليومية ✦</h2>
+  <div class="section-divider reveal"><span>❧</span></div>
+
+  <div class="tabs reveal" id="adhkarTabs">
+    <button class="tab-btn active" onclick="switchAdhkar('sabah')">أذكار الصباح</button>
+    <button class="tab-btn" onclick="switchAdhkar('masa')">أذكار المساء</button>
+    <button class="tab-btn" onclick="switchAdhkar('nawm')">أذكار النوم</button>
+    <button class="tab-btn" onclick="switchAdhkar('salah')">أذكار بعد الصلاة</button>
+  </div>
+
+  <div id="adhkarContent" class="adhkar-grid"></div>
+</div>
+
+<!-- ===== DUAS ===== -->
+<div class="section" id="duas-section">
+  <h2 class="section-title reveal">✦ الأدعية المأثورة ✦</h2>
+  <div class="section-divider reveal"><span>❧</span></div>
+
+  <div class="tabs reveal" id="duasTabs">
+    <button class="tab-btn active" onclick="switchDua('general')">أدعية عامة</button>
+    <button class="tab-btn" onclick="switchDua('qurani')">أدعية قرآنية</button>
+    <button class="tab-btn" onclick="switchDua('nabawi')">أدعية نبوية</button>
+  </div>
+
+  <div id="duasContent" class="adhkar-grid"></div>
+</div>
+
+<!-- ===== TASBIH ===== -->
+<div class="section" id="tasbih-section">
+  <h2 class="section-title reveal">✦ السبحة الإلكترونية ✦</h2>
+  <div class="section-divider reveal"><span>❧</span></div>
+
+  <div class="tasbih-container reveal">
+    <div class="tasbih-text" id="tasbihText">سُبْحَانَ اللَّهِ</div>
+    <div class="tasbih-display" id="tasbihCount">0</div>
+    <div style="color:var(--gold);opacity:0.6;font-size:0.9rem;">الهدف: <span id="tasbihGoal">33</span></div>
+    <button class="tasbih-btn" onclick="incrementTasbih()" id="tasbihBtn">اضغط</button>
+    <div class="tasbih-controls">
+      <button class="tasbih-select-btn active" onclick="setTasbih('سُبْحَانَ اللَّهِ', 33, this)">سبحان الله</button>
+      <button class="tasbih-select-btn" onclick="setTasbih('الْحَمْدُ لِلَّهِ', 33, this)">الحمد لله</button>
+      <button class="tasbih-select-btn" onclick="setTasbih('اللَّهُ أَكْبَرُ', 34, this)">الله أكبر</button>
+      <button class="tasbih-select-btn" onclick="setTasbih('لَا إِلَهَ إِلَّا اللَّهُ', 100, this)">لا إله إلا الله</button>
+    </div>
+    <button class="reset-btn" onclick="resetTasbih()">↺ إعادة</button>
+  </div>
+</div>
+
+<footer>
+  <p class="basmala" style="font-size:1.5rem;margin-bottom:10px;">﴿ وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوَىٰ ﴾</p>
+  <p>نور الإسلام — موسوعة إسلامية شاملة بخط عثماني أصيل</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================
+// PARTICLES
+// ============================
+const particlesBg = document.getElementById('particles-bg');
+for (let i = 0; i < 40; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `
+    left: ${Math.random()*100}%;
+    width: ${Math.random()*3+1}px;
+    height: ${Math.random()*3+1}px;
+    animation-duration: ${Math.random()*15+10}s;
+    animation-delay: ${Math.random()*10}s;
+    opacity: ${Math.random()*0.4+0.1};
+  `;
+  particlesBg.appendChild(p);
+}
+
+// ============================
+// PROGRESS BAR
+// ============================
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// ============================
+// SCROLL REVEAL
+// ============================
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// ============================
+// TOAST
+// ============================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ============================
+// COPY FUNCTION
+// ============================
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ تم النسخ';
+    btn.classList.add('copied');
+    showToast('تم نسخ الحديث بنجاح ✦');
+    setTimeout(() => {
+      btn.textContent = '⧉ نسخ الحديث';
+      btn.classList.remove('copied');
+    }, 2500);
+  });
+}
+
+// ============================
+// HADITHS DATA
+// ============================
+const hadiths = [
+  { id:1, text:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", source:"رواه البخاري ومسلم", category:"النية" },
+  { id:2, text:"الدِّينُ النَّصِيحَةُ، قُلْنَا: لِمَنْ؟ قَالَ: لِلَّهِ وَلِكِتَابِهِ وَلِرَسُولِهِ وَلِأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ", source:"رواه مسلم", category:"الأخلاق" },
+  { id:3, text:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", source:"رواه البخاري ومسلم", category:"اللسان" },
+  { id:4, text:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", source:"رواه البخاري ومسلم", category:"الإيمان" },
+  { id:5, text:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", source:"رواه البخاري", category:"الأخلاق" },
+  { id:6, text:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", source:"رواه البخاري", category:"القرآن" },
+  { id:7, text:"إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ", source:"رواه مسلم", category:"القلب" },
+  { id:8, text:"الطَّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ", source:"رواه مسلم", category:"الإيمان" },
+  { id:9, text:"بَادِرُوا بِالْأَعْمَالِ سَبْعًا، هَلْ تَنْتَظِرُونَ إِلَّا فَقْرًا مُنْسِيًا أَوْ غِنًى مُطْغِيًا", source:"رواه الترمذي", category:"الأعمال" },
+  { id:10, text:"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ", source:"رواه الترمذي", category:"التقوى" },
+  { id:11, text:"حُجِبَتِ النَّارُ بِالشَّهَوَاتِ، وَحُجِبَتِ الْجَنَّةُ بِالْمَكَارِهِ", source:"رواه البخاري ومسلم", category:"الجنة والنار" },
+  { id:12, text:"أَفْضَلُ الصَّلَاةِ بَعْدَ الْمَفْرُوضَةِ صَلَاةُ اللَّيْلِ", source:"رواه مسلم", category:"الصلاة" },
+  { id:13, text:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ", source:"رواه مسلم", category:"العلم" },
+  { id:14, text:"لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا، وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلِقٍ", source:"رواه مسلم", category:"المعروف" },
+  { id:15, text:"أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ", source:"رواه البخاري ومسلم", category:"الأعمال" },
+  { id:16, text:"مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ", source:"رواه البخاري ومسلم", category:"الصيام" },
+  { id:17, text:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ صَدَقَةٌ", source:"رواه الترمذي", category:"الصدقة" },
+  { id:18, text:"الصِّدْقُ يَهْدِي إِلَى الْبِرِّ، وَالْبِرُّ يَهْدِي إِلَى الْجَنَّةِ", source:"رواه البخاري ومسلم", category:"الصدق" }
+];
+
+let filteredHadiths = [...hadiths];
+
+function renderHadiths(list) {
+  const grid = document.getElementById('hadithsGrid');
+  grid.innerHTML = '';
+  list.forEach((h, i) => {
+    const card = document.createElement('div');
+    card.className = 'hadith-card reveal';
+    card.style.animationDelay = (i * 0.2) + 's';
+    card.innerHTML = `
+      <div class="ornament">❝</div>
+      <span class="hadith-number">حديث ${h.id}</span>
+      <p class="hadith-text">${h.text}</p>
+      <p class="hadith-source">— ${h.source}</p>
+      <button class="copy-btn" onclick="copyText(\`${h.text}\`, this)">⧉ نسخ الحديث</button>
+    `;
+    grid.appendChild(card);
+    observer.observe(card);
+  });
+}
+
+function filterHadiths() {
+  const q = document.getElementById('hadithSearch').value.trim();
+  filteredHadiths = q ? hadiths.filter(h => h.text.includes(q) || h.source.includes(q)) : [...hadiths];
+  renderHadiths(filteredHadiths);
+}
+
+renderHadiths(hadiths);
+
+// ============================
+// QURAN
+// ============================
+let currentSurahNum = 1;
+let surahList = [];
+
+const surahNames = [
+  "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"
+];
+
+// Populate select
+const surahSelect = document.getElementById('surahSelect');
+surahNames.forEach((name, i) => {
+  const opt = document.createElement('option');
+  opt.value = i + 1;
+  opt.textContent = `${i+1}. سورة ${name}`;
+  surahSelect.appendChild(opt);
+});
+
+async function loadSurah(num) {
+  if (!num) return;
+  currentSurahNum = parseInt(num);
+  const container = document.getElementById('quranContainer');
+  container.innerHTML = '<div class="loading">جاري تحميل السورة</div>';
+
+  try {
+    const res = await fetch(`https://api.alquran.cloud/v1/surah/${currentSurahNum}/ar.asad`);
+    const data = await res.json();
+    const surah = data.data;
+
+    let html = `<div class="surah-name">سورة ${surahNames[currentSurahNum-1]}</div>
+    <div class="surah-info">${surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية'} — عدد الآيات: ${surah.numberOfAyahs}</div>`;
+
+    if (currentSurahNum !== 9) {
+      html += `<div style="text-align:center;font-family:'Scheherazade New',serif;font-size:1.8rem;color:var(--gold);margin-bottom:20px;text-shadow:0 0 15px rgba(201,168,76,0.4);">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+    }
+
+    html += `<div class="ayat-container">`;
+    surah.ayahs.forEach((ayah, i) => {
+      html += `<div class="ayah" style="animation-delay:${i*0.05}s">
+        ${ayah.text} <span class="ayah-number">${ayah.numberInSurah}</span>
+      </div>`;
+    });
+    html += `</div>`;
+
+    container.innerHTML = html;
+    document.getElementById('ayahNav').style.display = 'flex';
+  } catch(e) {
+    container.innerHTML = `<div style="text-align:center;padding:40px;color:rgba(245,237,214,0.5);">
+      <p style="font-size:1.3rem;margin-bottom:10px;">⚠ تعذر تحميل السورة</p>
+      <p>يرجى التحقق من الاتصال بالإنترنت</p>
+    </div>`;
+  }
+}
+
+function prevSurah() {
+  if (currentSurahNum > 1) {
+    currentSurahNum--;
+    surahSelect.value = currentSurahNum;
+    loadSurah(currentSurahNum);
+  }
+}
+
+function nextSurah() {
+  if (currentSurahNum < 114) {
+    currentSurahNum++;
+    surahSelect.value = currentSurahNum;
+    loadSurah(currentSurahNum);
+  }
+}
+
+// Load first surah by default
+loadSurah(1);
+document.getElementById('surahSelect').value = 1;
+
+// ============================
+// ADHKAR DATA
+// ============================
+const adhkarData = {
+  sabah: [
+    { text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", info:"يقال في الصباح", repeat:"1 مرة" },
+    { text:"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ", info:"رواه الترمذي", repeat:"1 مرة" },
+    { text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ", info:"سيد الاستغفار — رواه البخاري", repeat:"1 مرة" },
+    { text:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", info:"رواه مسلم", repeat:"3 مرات" },
+    { text:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", info:"رواه أبو داود والترمذي", repeat:"3 مرات" },
+  ],
+  masa: [
+    { text:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", info:"يقال في المساء", repeat:"1 مرة" },
+    { text:"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ", info:"رواه الترمذي", repeat:"1 مرة" },
+    { text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي", info:"رواه أبو داود", repeat:"3 مرات" },
+    { text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", info:"رواه أبو داود", repeat:"7 مرات" },
+  ],
+  nawm: [
+    { text:"بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا", info:"رواه البخاري ومسلم", repeat:"عند النوم" },
+    { text:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ", info:"رواه أبو داود والترمذي", repeat:"3 مرات" },
+    { text:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ", info:"رواه مسلم", repeat:"عند النوم" },
+    { text:"سُبْحَانَ اللَّهِ — الْحَمْدُ لِلَّهِ — اللَّهُ أَكْبَرُ", info:"رواه البخاري ومسلم", repeat:"33 — 33 — 34" },
+  ],
+  salah: [
+    { text:"أَسْتَغْفِرُ اللَّهَ — أَسْتَغْفِرُ اللَّهَ — أَسْتَغْفِرُ اللَّهَ", info:"رواه مسلم", repeat:"3 مرات" },
+    { text:"اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", info:"رواه مسلم", repeat:"1 مرة" },
+    { text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", info:"رواه البخاري ومسلم", repeat:"3 مرات" },
+    { text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ وَأَعُوذُ بِكَ مِنَ الْبُخْلِ، وَأَعُوذُ بِكَ مِنْ أَرْذَلِ الْعُمُرِ", info:"رواه البخاري", repeat:"1 مرة" },
+  ]
+};
+
+function renderAdhkar(type) {
+  const content = document.getElementById('adhkarContent');
+  content.innerHTML = '';
+  const items = adhkarData[type] || [];
+  items.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'adhkar-card reveal';
+    card.style.animationDelay = (i * 0.3) + 's';
+    card.innerHTML = `
+      <span class="adhkar-category">× ${item.repeat}</span>
+      <p class="adhkar-text">${item.text}</p>
+      <div class="adhkar-info">${item.info}</div>
+      <button class="copy-btn" onclick="copyText(\`${item.text}\`, this)" style="margin-top:12px">⧉ نسخ الذكر</button>
+    `;
+    content.appendChild(card);
+    observer.observe(card);
+  });
+}
+
+function switchAdhkar(type) {
+  document.querySelectorAll('#adhkarTabs .tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderAdhkar(type);
+}
+
+renderAdhkar('sabah');
+
+// ============================
+// DUAS DATA
+// ============================
+const duasData = {
+  general: [
+    { text:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", info:"البقرة: ٢٠١" },
+    { text:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً", info:"آل عمران: ٨" },
+    { text:"اللَّهُمَّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", info:"إبراهيم: ٤١" },
+    { text:"رَبِّ أَعِنِّي وَلَا تُعِنْ عَلَيَّ، وَانْصُرْنِي وَلَا تَنْصُرْ عَلَيَّ", info:"رواه أبو داود والترمذي" },
+  ],
+  qurani: [
+    { text:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي", info:"طه: ٢٥-٢٨" },
+    { text:"رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ", info:"القصص: ٢٤" },
+    { text:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", info:"الفرقان: ٧٤" },
+    { text:"رَبِّ زِدْنِي عِلْمًا", info:"طه: ١١٤" },
+    { text:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", info:"آل عمران: ١٧٣" },
+  ],
+  nabawi: [
+    { text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ", info:"رواه أبو داود وابن ماجه" },
+    { text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ", info:"رواه البخاري" },
+    { text:"اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي", info:"رواه مسلم" },
+    { text:"اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ", info:"رواه أبو داود والترمذي" },
+  ]
+};
+
+function renderDuas(type) {
+  const content = document.getElementById('duasContent');
+  content.innerHTML = '';
+  const items = duasData[type] || [];
+  items.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'adhkar-card reveal';
+    card.style.animationDelay = (i * 0.25) + 's';
+    card.innerHTML = `
+      <p class="adhkar-text">${item.text}</p>
+      <div class="adhkar-info">${item.info}</div>
+      <button class="copy-btn" onclick="copyText(\`${item.text}\`, this)" style="margin-top:12px">⧉ نسخ الدعاء</button>
+    `;
+    content.appendChild(card);
+    observer.observe(card);
+  });
+}
+
+function switchDua(type) {
+  document.querySelectorAll('#duasTabs .tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderDuas(type);
+}
+
+renderDuas('general');
+
+// ============================
+// TASBIH
+// ============================
+let tasbihCount = 0;
+let tasbihGoal = 33;
+
+function incrementTasbih() {
+  tasbihCount++;
+  document.getElementById('tasbihCount').textContent = tasbihCount;
+  const btn = document.getElementById('tasbihBtn');
+  btn.style.transform = 'scale(0.9)';
+  setTimeout(() => btn.style.transform = '', 150);
+
+  if (tasbihCount === tasbihGoal) {
+    showToast('🎉 أتممت العدد — بارك الله فيك!');
+    document.getElementById('tasbihCount').style.color = '#7fff9a';
+  } else if (tasbihCount > tasbihGoal) {
+    document.getElementById('tasbihCount').style.color = 'var(--gold-light)';
+  }
+}
+
+function setTasbih(text, goal, btn) {
+  tasbihCount = 0;
+  tasbihGoal = goal;
+  document.getElementById('tasbihText').textContent = text;
+  document.getElementById('tasbihCount').textContent = '0';
+  document.getElementById('tasbihGoal').textContent = goal;
+  document.getElementById('tasbihCount').style.color = 'var(--gold-light)';
+  document.querySelectorAll('.tasbih-select-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function resetTasbih() {
+  tasbihCount = 0;
+  document.getElementById('tasbihCount').textContent = '0';
+  document.getElementById('tasbihCount').style.color = 'var(--gold-light)';
+}
+
+// ============================
+// ACTIVE NAV
+// ============================
+const sections = document.querySelectorAll('[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
